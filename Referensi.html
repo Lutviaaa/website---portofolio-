@@ -1,0 +1,1341 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reparo - Computer & Mobile Repair Services</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<style>
+/* ============================================================
+   RESET & VARIABLES
+   ============================================================ */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --teal:      #17c1ad;
+  --teal-dark: #0fa899;
+  --navy:      #0c1e35;
+  --navy2:     #122844;
+  --white:     #ffffff;
+  --light:     #f5f8fc;
+  --gray:      #6e7f8f;
+  --text:      #2e3c4a;
+}
+html { scroll-behavior: smooth; }
+body { font-family: 'Poppins', sans-serif; color: var(--text); background: #fff; overflow-x: hidden; }
+.container { max-width: 1180px; margin: 0px auto; padding 0 : 24px; }
+img { display: block; }
+a { text-decoration: none; }
+
+/* ============================================================
+   TOP BAR
+   ============================================================ */
+.topbar {
+  background: var(--navy);
+  padding: 8px 0;
+  font-size: 12.5px;
+  color: #9db5cb;
+}
+.topbar-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.topbar-left {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.topbar-left .label { color: #9db5cb; margin-right: 4px; }
+.topbar-left .soc-icons { display: flex; gap: 8px; }
+.topbar-left .soc-icons a {
+  display: flex; align-items: center; justify-content: center;
+  width: 24px; height: 24px;
+  background: rgba(255,255,255,0.08);
+  border-radius: 4px;
+  color: #9db5cb; font-size: 11px;
+  transition: background .2s, color .2s;
+}
+.topbar-left .soc-icons a:hover { background: var(--teal); color: #fff; }
+.topbar-right {
+  display: flex;
+  align-items: center;
+  gap: 22px;
+}
+.topbar-right .info-item {
+  display: flex; align-items: center; gap: 6px;
+  color: #9db5cb; font-size: 12.5px;
+}
+.topbar-right .info-item i { color: var(--teal); font-size: 12px; }
+
+/* ============================================================
+   NAVBAR
+   ============================================================ */
+.navbar {
+  background: #fff;
+  box-shadow: 0 2px 20px rgba(0,0,0,0.07);
+  position: sticky;
+  top: 0;
+  z-index: 999;
+}
+.navbar-inner {
+  display: grid;
+  grid-template-columns: 180px 1fr 180px;
+  align-items: center;
+  height: 68px;
+}
+
+/* Logo */
+.logo {
+  display: flex; align-items: center; gap: 8px;
+  font-size: 22px; font-weight: 800; color: var(--navy);
+}
+.logo-mark {
+  width: 36px; height: 36px;
+  background: var(--teal);
+  border-radius: 7px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 16px;
+  flex-shrink: 0;
+}
+.logo-name { letter-spacing: 0.5px; }
+.logo-name em { color: var(--teal); font-style: normal; }
+
+/* Nav menu – centered */
+.nav-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  list-style: none;
+}
+.nav-menu li a {
+  color: var(--navy);
+  font-size: 13.5px;
+  font-weight: 500;
+  padding: 4px 10px;
+  border-radius: 4px;
+  transition: color .2s;
+  display: flex; align-items: center; gap: 3px;
+  white-space: nowrap;
+}
+.nav-menu li a:hover,
+.nav-menu li a.active { color: var(--teal); }
+.nav-menu li a .caret { font-size: 10px; opacity: .6; }
+
+/* Nav right */
+.nav-right {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+}
+.nav-search-btn {
+  background: none; border: none; cursor: pointer;
+  color: var(--navy); font-size: 16px; padding: 4px;
+  transition: color .2s;
+}
+.nav-search-btn:hover { color: var(--teal); }
+.btn-letstalk {
+  background: var(--teal);
+  color: #fff !important;
+  padding: 9px 20px;
+  border-radius: 5px;
+  font-size: 13px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background .2s;
+  white-space: nowrap;
+}
+.btn-letstalk:hover { background: var(--teal-dark); }
+
+/* ============================================================
+   HERO SECTION
+   ============================================================ */
+.hero {
+  position: relative;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+/* Full background image */
+.hero-bg-img {
+  position: absolute;
+  inset: 0;
+  width: 100%; height: 100%;
+  object-fit: cover;
+  object-position: center right;
+  z-index: 0;
+}
+/* Gradient overlay: dark left, transparent right */
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    to right,
+    rgba(11, 28, 50, 0.96) 0%,
+    rgba(11, 28, 50, 0.88) 40%,
+    rgba(11, 28, 50, 0.45) 70%,
+    rgba(11, 28, 50, 0.10) 100%
+  );
+}
+.hero .container {
+  position: relative;
+  z-index: 2;
+  padding-top: 60px;
+  padding-bottom: 60px;
+}
+.hero-content { max-width: 520px; }
+
+/* "YOUR TRUSTED PARTNER" label */
+.hero-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--teal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+.hero-eyebrow::before {
+  content: '';
+  display: inline-block;
+  width: 26px; height: 2px;
+  background: var(--teal);
+  border-radius: 2px;
+}
+
+.hero h1 {
+  color: #fff;
+  font-size: 46px;
+  font-weight: 800;
+  line-height: 1.13;
+  margin-bottom: 18px;
+}
+.hero h1 .highlight { color: var(--teal); }
+
+.hero-desc {
+  color: #aac1d6;
+  font-size: 13.5px;
+  line-height: 1.75;
+  margin-bottom: 32px;
+  max-width: 440px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.btn-hero-primary {
+  background: var(--teal);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: background .2s;
+}
+.btn-hero-primary:hover { background: var(--teal-dark); }
+.btn-hero-outline {
+  border: 2px solid rgba(255,255,255,0.35);
+  color: #fff;
+  padding: 12px 28px;
+  border-radius: 5px;
+  font-size: 14px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: all .2s;
+}
+.btn-hero-outline:hover { border-color: var(--teal); color: var(--teal); }
+
+/* Navigation arrows on hero */
+.hero-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  width: 36px; height: 36px;
+  background: rgba(255,255,255,0.12);
+  border: 1.5px solid rgba(255,255,255,0.25);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; cursor: pointer;
+  transition: background .2s;
+}
+.hero-arrow:hover { background: var(--teal); border-color: var(--teal); }
+.hero-arrow.left { left: 20px; }
+.hero-arrow.right { right: 20px; }
+
+/* ============================================================
+   FEATURE CARDS STRIP
+   (completely separate from hero, rounded corners)
+   ============================================================ */
+.features-section {
+  background: #fff;
+  padding: 50px 0 50px;
+}
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+.feat-card {
+  background: var(--navy);
+  border-radius: 14px;           /* melengkung */
+  padding: 28px 24px;
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+  box-shadow: 0 10px 32px rgba(12,30,53,0.22);
+  transition: background .25s, transform .25s;
+  cursor: default;
+}
+.feat-card:hover {
+  background: var(--teal);
+  transform: translateY(-5px);
+}
+.feat-icon-wrap {
+  width: 52px; height: 52px;
+  border-radius: 50%;
+  background: rgba(23,193,173,0.18);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal);
+  font-size: 22px;
+  flex-shrink: 0;
+  transition: background .25s, color .25s;
+}
+.feat-card:hover .feat-icon-wrap { background: rgba(255,255,255,0.20); color: #fff; }
+.feat-text h4 {
+  color: #fff;
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 8px;
+  line-height: 1.3;
+}
+.feat-text p {
+  color: #7fa3bc;
+  font-size: 12.5px;
+  line-height: 1.65;
+}
+.feat-card:hover .feat-text p { color: rgba(255,255,255,0.80); }
+
+/* ============================================================
+   ABOUT SECTION
+   ============================================================ */
+.about-section { background: #fff; padding: 80px 0; }
+.about-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+
+/* Image side */
+.about-images {
+  position: relative;
+  /* Extra space for the overlay card bottom-right */
+  padding-bottom: 70px;
+  padding-right: 30px;
+}
+
+/* Main large image — left & top, 80% width */
+.about-img-main {
+  width: 82%;
+  height: 400px;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 18px 50px rgba(0,0,0,0.12);
+}
+
+/* Smaller overlapping image — bottom right */
+.about-img-small {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  width: 52%;
+  height: 200px;
+  object-fit: cover;
+  border-radius: 10px;
+  border: 5px solid #fff;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.13);
+  z-index: 2;
+}
+
+/* "25+ Years" teal badge — top right of image area */
+.about-years-badge {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: var(--teal);
+  color: #fff;
+  border-radius: 10px;
+  padding: 16px 20px;
+  text-align: center;
+  box-shadow: 0 10px 28px rgba(23,193,173,0.40);
+  z-index: 3;
+  line-height: 1;
+}
+.about-years-badge .ynum {
+  font-size: 34px;
+  font-weight: 900;
+  display: block;
+}
+.about-years-badge .ylbl {
+  font-size: 10.5px;
+  font-weight: 500;
+  opacity: 0.92;
+  display: block;
+  margin-top: 5px;
+  line-height: 1.4;
+  letter-spacing: .3px;
+}
+
+/* Dotted decoration (optional subtle bg dots) */
+.about-images::before {
+  content: '';
+  position: absolute;
+  top: 30px; left: -10px;
+  width: 120px; height: 120px;
+  background-image: radial-gradient(circle, var(--teal) 1.5px, transparent 1.5px);
+  background-size: 14px 14px;
+  opacity: 0.18;
+  z-index: 0;
+  border-radius: 50%;
+}
+
+/* Text side */
+.about-eyebrow {
+  display: flex; align-items: center; gap: 8px;
+  color: var(--teal); font-size: 12px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase;
+  margin-bottom: 12px;
+}
+.about-eyebrow::before { content:''; width:22px; height:2px; background:var(--teal); border-radius:2px; }
+
+.about-heading {
+  font-size: 30px; font-weight: 800;
+  color: var(--navy); line-height: 1.2;
+  margin-bottom: 16px;
+}
+.about-heading span { color: var(--teal); }
+
+.about-desc {
+  color: var(--gray);
+  font-size: 13.5px;
+  line-height: 1.8;
+  margin-bottom: 26px;
+}
+
+/* Feature rows (icon + title + desc) */
+.about-feat-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 32px;
+}
+.about-feat-item {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  background: var(--light);
+  border-radius: 8px;
+  padding: 14px 16px;
+}
+.about-feat-icon {
+  width: 44px; height: 44px;
+  border-radius: 50%;
+  background: rgba(23,193,173,0.13);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--teal); font-size: 18px; flex-shrink: 0;
+}
+.about-feat-text h5 {
+  font-size: 14px; font-weight: 700;
+  color: var(--navy); margin-bottom: 3px;
+}
+.about-feat-text p {
+  font-size: 12.5px; color: var(--gray); line-height: 1.6;
+}
+.btn-discover {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--teal); color: #fff;
+  padding: 12px 28px; border-radius: 5px;
+  font-size: 14px; font-weight: 600;
+  transition: background .2s;
+}
+.btn-discover:hover { background: var(--teal-dark); }
+
+/* ============================================================
+   SERVICES SECTION
+   ============================================================ */
+.services-section { background: var(--light); padding: 80px 0; }
+.section-head { text-align: center; margin-bottom: 48px; }
+.section-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  color: var(--teal); font-size: 12px; font-weight: 700;
+  letter-spacing: 2.5px; text-transform: uppercase; margin-bottom: 10px;
+}
+.section-eyebrow::before { content:''; width:20px; height:2px; background:var(--teal); border-radius:2px; }
+.section-heading {
+  font-size: 30px; font-weight: 800; color: var(--navy); line-height: 1.2;
+}
+.section-heading span { color: var(--teal); }
+
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 26px;
+}
+.svc-card {
+  background: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 6px 28px rgba(0,0,0,0.07);
+  text-align: center;
+  transition: transform .25s, box-shadow .25s;
+}
+.svc-card:hover { transform: translateY(-6px); box-shadow: 0 18px 50px rgba(23,193,173,0.18); }
+.svc-card-img { width: 100%; height: 195px; object-fit: cover; }
+.svc-card-body { padding: 12px 22px 26px; }
+.svc-icon-wrap { display: flex; justify-content: center; margin-bottom: 12px; margin-top: -34px; position: relative; z-index: 2; }
+.svc-icon {
+  width: 60px; height: 60px;
+  background: var(--teal);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 22px;
+  border: 4px solid #fff;
+  box-shadow: 0 6px 18px rgba(23,193,173,0.30);
+}
+.svc-card h3 { font-size: 16px; font-weight: 700; color: var(--navy); margin-bottom: 10px; }
+.svc-card p { color: var(--gray); font-size: 13px; line-height: 1.7; margin-bottom: 16px; }
+.svc-read-wrap { display: flex; justify-content: center; }
+.svc-read {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--teal); color: #fff;
+  padding: 8px 22px; border-radius: 4px;
+  font-size: 13px; font-weight: 600;
+  transition: background .2s;
+}
+.svc-read:hover { background: var(--teal-dark); }
+
+/* ============================================================
+   GALLERY SECTION
+   ============================================================ */
+.gallery-section { background: #fff; padding: 80px 0; }
+.gallery-tabs {
+  display: flex; justify-content: center; gap: 12px;
+  flex-wrap: wrap; margin: 18px 0 32px;
+}
+.gtab {
+  padding: 6px 22px; border-radius: 30px;
+  border: 1.5px solid #dde5ef;
+  font-size: 13px; font-weight: 600;
+  cursor: pointer; color: var(--gray); background: #fff;
+  transition: all .2s;
+}
+.gtab.active, .gtab:hover { background: var(--teal); color: #fff; border-color: var(--teal); }
+
+/* Grid: 3 cols × 2 rows left, 1 col tall right */
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 1.1fr;
+  grid-template-rows: 185px 185px;
+  gap: 12px;
+}
+.g-item { border-radius: 10px; overflow: hidden; position: relative; cursor: pointer; }
+.g-item img { width: 100%; height: 100%; object-fit: cover; transition: transform .35s; }
+.g-item:hover img { transform: scale(1.08); }
+.g-item.tall { grid-column: 4; grid-row: 1 / 3; }
+.g-overlay {
+  position: absolute; inset: 0;
+  background: rgba(23,193,173,0.60);
+  display: flex; align-items: center; justify-content: center;
+  opacity: 0; transition: opacity .25s;
+}
+.g-item:hover .g-overlay { opacity: 1; }
+.g-overlay i { color: #fff; font-size: 26px; }
+
+/* ============================================================
+   TEAM SECTION
+   ============================================================ */
+.team-section { background: var(--light); padding: 80px 0; }
+.team-grid { display: grid; grid-template-columns: repeat(4,1fr); gap: 22px; }
+.team-card {
+  background: #fff; border-radius: 12px;
+  overflow: hidden; box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+  text-align: center; transition: transform .25s;
+}
+.team-card:hover { transform: translateY(-5px); }
+.team-card img { width: 100%; height: 200px; object-fit: cover; }
+.team-card-body { padding: 16px; }
+.team-card h4 { font-size: 14px; font-weight: 700; color: var(--navy); margin-bottom: 3px; }
+.team-role { font-size: 12px; color: var(--teal); font-weight: 500; }
+.team-socials { display: flex; justify-content: center; gap: 7px; margin-top: 12px; }
+.team-socials a {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 12px; transition: opacity .2s;
+}
+.team-socials a:hover { opacity: .78; }
+.ts-fb { background:#17c1ad; } .ts-tw { background: #17c1ad; }
+.ts-li { background: #17c1ad; } .ts-yt { background:#17c1ad; }
+
+/* ============================================================
+   FAQ SECTION
+   ============================================================ */
+.faq-section { background: #fff; padding: 80px 0; }
+.faq-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+.faq-img { width: 100%; height: 400px; object-fit: cover; border-radius: 12px; }
+.faq-list { display: flex; flex-direction: column; gap: 12px; }
+.faq-item { border: 1.5px solid #e2eaf2; border-radius: 8px; overflow: hidden; }
+.faq-q {
+  padding: 15px 18px; font-size: 13.5px; font-weight: 600;
+  color: var(--navy); cursor: pointer;
+  display: flex; align-items: center; justify-content: space-between;
+  background: #fff; transition: background .2s, color .2s; user-select: none;
+}
+.faq-q.open { background: var(--teal); color: #fff; }
+.faq-a {
+  max-height: 0; overflow: hidden;
+  font-size: 13px; color: var(--gray); line-height: 1.7;
+  background: var(--light); padding: 0 18px;
+  transition: max-height .3s ease, padding .3s ease;
+}
+.faq-a.show { max-height: 200px; padding: 14px 18px; }
+
+/* ============================================================
+   TESTIMONIALS SECTION
+   ============================================================ */
+.testi-section { background: var(--navy); padding: 80px 0; }
+.testi-section .section-eyebrow { color: var(--teal); }
+.testi-section .section-eyebrow::before { background: var(--teal); }
+.testi-section .section-heading { color: #fff; }
+.testi-section .section-head { margin-bottom: 44px; }
+.testi-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 22px; }
+.testi-card {
+  background: rgba(255,255,255,0.05);
+  border: 1px solid rgba(255,255,255,0.09);
+  border-radius: 12px; padding: 26px;
+}
+.testi-top { display: flex; align-items: center; gap: 12px; margin-bottom: 14px; }
+.testi-avatar { width: 48px; height: 48px; border-radius: 50%; object-fit: cover; border: 2.5px solid var(--teal); flex-shrink: 0; }
+.testi-name { color: #fff; font-size: 14px; font-weight: 700; margin-bottom: 2px; }
+.testi-role { color: var(--teal); font-size: 12px; }
+.testi-text { color: #9db5cc; font-size: 13px; line-height: 1.8; margin-bottom: 14px; }
+.testi-stars { display: flex; gap: 3px; color: #ffc107; font-size: 13px; }
+
+/* ============================================================
+   BLOG SECTION
+   ============================================================ */
+.blog-section { background: var(--light); padding: 80px 0; }
+.blog-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 24px; }
+.blog-card {
+  background: #fff; border-radius: 12px; overflow: hidden;
+  box-shadow: 0 6px 24px rgba(0,0,0,0.07);
+  display: flex; flex-direction: column;
+  transition: transform .25s;
+}
+.blog-card:hover { transform: translateY(-5px); }
+.blog-card img { width: 100%; height: 190px; object-fit: cover; }
+.blog-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+.blog-tag {
+  display: inline-block; background: rgba(23,193,173,0.10);
+  color: var(--teal); font-size: 11px; font-weight: 600;
+  padding: 3px 12px; border-radius: 30px; margin-bottom: 10px;
+  text-transform: uppercase; letter-spacing: 1px;
+}
+.blog-meta { display: flex; gap: 12px; font-size: 12px; color: var(--gray); margin-bottom: 10px; flex-wrap: wrap; }
+.blog-meta span { display: flex; align-items: center; gap: 4px; }
+.blog-meta i { color: var(--teal); }
+.blog-card h3 { font-size: 15px; font-weight: 700; color: var(--navy); margin-bottom: 9px; line-height: 1.4; }
+.blog-card p { color: var(--gray); font-size: 13px; line-height: 1.7; flex: 1; margin-bottom: 0; }
+.blog-read-wrap { display: flex; justify-content: center; margin-top: 16px; }
+.blog-read {
+  display: inline-flex; align-items: center; gap: 6px;
+  background: var(--teal); color: #fff;
+  padding: 8px 22px; border-radius: 4px;
+  font-size: 13px; font-weight: 600; transition: background .2s;
+}
+.blog-read:hover { background: var(--teal-dark); }
+
+/* ============================================================
+   FOOTER
+   ============================================================ */
+footer { background: var(--navy); color: #7fa3bc; }
+.footer-top {
+  display: grid;
+  grid-template-columns: 1.7fr 1fr 1fr 1.6fr;
+  gap: 36px;
+  padding: 58px 0 38px;
+}
+/* Brand col */
+.ftr-brand-logo {
+  display: flex; align-items: center; gap: 10px; margin-bottom: 14px;
+}
+.ftr-logo-mark {
+  width: 38px; height: 38px; background: var(--teal); border-radius: 8px;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 17px; flex-shrink: 0;
+}
+.ftr-logo-name { font-size: 22px; font-weight: 800; color: #fff; }
+.ftr-logo-name em { color: var(--teal); font-style: normal; }
+.ftr-brand-desc { font-size: 13px; line-height: 1.8; margin-bottom: 20px; }
+/* Vertical social links */
+.ftr-socials { display: flex; flex-direction: column; gap: 12px; }
+.ftr-soc-item { display: flex; align-items: center; gap: 12px; text-decoration: none; }
+.ftr-soc-icon {
+  width: 36px; height: 36px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-size: 14px; flex-shrink: 0; transition: opacity .2s;
+}
+.ftr-soc-icon:hover { opacity: .80; }
+.fi-fb { background: #1877f2; }
+.fi-tw { background: #1da1f2; }
+.fi-ig { background: linear-gradient(135deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%); }
+.ftr-soc-text { font-size: 12px; color: #7fa3bc; line-height: 1.3; }
+.ftr-soc-text strong { display: block; color: #c8dcea; font-size: 13px; font-weight: 600; }
+
+/* Footer columns */
+.ftr-col h4 {
+  color: #fff; font-size: 14.5px; font-weight: 700;
+  margin-bottom: 18px; padding-bottom: 10px;
+  position: relative;
+}
+.ftr-col h4::after {
+  content: ''; position: absolute; left: 0; bottom: 0;
+  width: 28px; height: 2px; background: var(--teal); border-radius: 2px;
+}
+.ftr-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+.ftr-col ul li { display: flex; align-items: center; gap: 7px; font-size: 13px; }
+.ftr-col ul li::before { content:'\f105'; font-family:"Font Awesome 6 Free"; font-weight:900; color:var(--teal); font-size:12px; }
+.ftr-col ul a { color: #7fa3bc; transition: color .2s; }
+.ftr-col ul a:hover { color: var(--teal); }
+
+/* Newsletter */
+.ftr-nl-desc { font-size: 13px; line-height: 1.75; margin-bottom: 14px; }
+.nl-form { display: flex; flex-direction: column; gap: 9px; margin-bottom: 14px; }
+.nl-form input {
+  width: 100%; padding: 9px 13px;
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(255,255,255,0.13);
+  border-radius: 4px; color: #fff;
+  font-size: 13px; font-family: inherit; outline: none;
+}
+.nl-form input::placeholder { color: #4d6a80; }
+.nl-form button {
+  width: 100%; background: var(--teal); color: #fff; border: none;
+  padding: 10px; border-radius: 4px;
+  font-size: 13px; font-weight: 600; font-family: inherit;
+  cursor: pointer; display: flex; align-items: center;
+  justify-content: center; gap: 7px; transition: background .2s;
+}
+.nl-form button:hover { background: var(--teal-dark); }
+.ftr-contacts { display: flex; flex-direction: column; gap: 8px; }
+.ftr-contact-item { display: flex; align-items: flex-start; gap: 9px; font-size: 12.5px; color: #7fa3bc; }
+.ftr-contact-item i { color: var(--teal); margin-top: 2px; flex-shrink: 0; }
+
+/* Footer bottom bar */
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,0.07);
+  padding: 16px 0; font-size: 13px;
+}
+.footer-bottom-inner {
+  display: flex; justify-content: space-between; align-items: center;
+}
+.footer-bottom a { color: var(--teal); }
+.ftr-bottom-links { display: flex; gap: 18px; }
+.ftr-bottom-links a { color: #7fa3bc; transition: color .2s; }
+.ftr-bottom-links a:hover { color: var(--teal); }
+
+/* ============================================================
+   RESPONSIVE
+   ============================================================ */
+@media (max-width: 960px) {
+  .navbar-inner { grid-template-columns: auto 1fr; }
+  .nav-menu { display: none; }
+  .hero h1 { font-size: 30px; }
+  .features-grid, .about-grid, .services-grid,
+  .gallery-grid, .team-grid, .faq-grid,
+  .testi-grid, .blog-grid, .footer-top { grid-template-columns: 1fr; }
+  .gallery-grid { grid-template-rows: auto; }
+  .g-item.tall { grid-column: auto; grid-row: auto; }
+}
+</style>
+</head>
+<body>
+
+<!-- ====================================================
+     TOP BAR
+     ==================================================== -->
+<div class="topbar">
+  <div class="container topbar-inner">
+    <div class="topbar-left">
+      <span class="label">Follow Us:</span>
+      <div class="soc-icons">
+        <a href="#"><i class="fab fa-facebook-f"></i></a>
+        <a href="#"><i class="fab fa-twitter"></i></a>
+        <a href="#"><i class="fab fa-instagram"></i></a>
+        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+      </div>
+    </div>
+    <div class="topbar-right">
+      <span class="info-item"><i class="fas fa-phone-alt"></i> +2 123 654 7898</span>
+      <span class="info-item"><i class="fas fa-envelope"></i> info@example.com</span>
+      <span class="info-item"><i class="fas fa-clock"></i> Sun - Fri (08AM - 10PM)</span>
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     NAVBAR — Logo kiri | Menu CENTER | CTA kanan
+     ==================================================== -->
+<nav class="navbar">
+  <div class="container navbar-inner">
+    <!-- LOGO -->
+    <a href="#" class="logo">
+      <div class="logo-mark"><i class="fas fa-tools"></i></div>
+      <span class="logo-name">REP<em>A</em>RO</span>
+    </a>
+
+    <!-- NAV MENU centered -->
+    <ul class="nav-menu">
+      <li><a href="#" class="active">Home <span class="caret"><i class="fas fa-chevron-down"></i></span></a></li>
+      <li><a href="#">About</a></li>
+      <li><a href="#">Pages <span class="caret"><i class="fas fa-chevron-down"></i></span></a></li>
+      <li><a href="#">Services <span class="caret"><i class="fas fa-chevron-down"></i></span></a></li>
+      <li><a href="#">Gallery</a></li>
+      <li><a href="#">Blog <span class="caret"><i class="fas fa-chevron-down"></i></span></a></li>
+      <li><a href="#">Contact</a></li>
+    </ul>
+
+    <!-- RIGHT: Search + CTA -->
+    <div class="nav-right">
+      <button class="nav-search-btn"><i class="fas fa-search"></i></button>
+      <a href="index.html" class="btn-letstalk">Kembali &nbsp;<i class="fas fa-arrow-right"></i></a>
+    </div>
+  </div>
+</nav>
+
+<!-- ====================================================
+     HERO — Full background image
+     ==================================================== -->
+<section class="hero">
+  <!-- Full-cover background photo -->
+  <img
+    src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=1800&q=85"
+    alt="Hero background"
+    class="hero-bg-img"
+  >
+  <!-- Dark gradient overlay -->
+  <div class="hero-overlay"></div>
+
+  <!-- Left arrow -->
+  <div class="hero-arrow left"><i class="fas fa-chevron-left"></i></div>
+
+  <div class="container">
+    <div class="hero-content">
+      <span class="hero-eyebrow">Your Trusted Partner</span>
+      <h1>
+        Computer & Mobile<br>
+        <span class="highlight">Repair Services</span>
+      </h1>
+      <p class="hero-desc">
+        There are many variations of passages from available but our majority
+        have suffered alteration in some form by injected humour or randomised.
+      </p>
+      <div class="hero-buttons">
+        <a href="#" class="btn-hero-primary">About More &nbsp;<i class="fas fa-arrow-right"></i></a>
+        <a href="#" class="btn-hero-outline">Learn More &nbsp;<i class="fas fa-arrow-right"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Right arrow -->
+  <div class="hero-arrow right"><i class="fas fa-chevron-right"></i></div>
+</section>
+
+<!-- ====================================================
+     FEATURE CARDS — Terpisah dari Hero, sudut melengkung
+     ==================================================== -->
+<div class="features-section">
+  <div class="container">
+    <div class="features-grid">
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap"><i class="fas fa-medal"></i></div>
+        <div class="feat-text">
+          <h4>Best Electronics Repair Service</h4>
+          <p>It is a long established fact that a reader will be distracted by the readable content.</p>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap"><i class="fas fa-users-cog"></i></div>
+        <div class="feat-text">
+          <h4>Repair With Experience Team</h4>
+          <p>It is a long established fact that a reader will be distracted by the readable content.</p>
+        </div>
+      </div>
+
+      <div class="feat-card">
+        <div class="feat-icon-wrap"><i class="fas fa-shield-alt"></i></div>
+        <div class="feat-text">
+          <h4>100% Secure Repair Service For You</h4>
+          <p>It is a long established fact that a reader will be distracted by the readable content.</p>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ====================================================
+     ABOUT US
+     ==================================================== -->
+<section class="about-section">
+  <div class="container">
+    <div class="about-grid">
+
+      <!-- LEFT: Images -->
+      <div class="about-images">
+        <!-- Main large image -->
+        <img
+          src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=800&q=80"
+          alt="Repair technician"
+          class="about-img-main"
+        >
+        <!-- Small overlapping bottom-right image -->
+        <img
+          src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=500&q=80"
+          alt="Repair detail"
+          class="about-img-small"
+        >
+        <!-- Teal badge top-right -->
+        <div class="about-years-badge">
+          <span class="ynum">25+</span>
+          <span class="ylbl">Years Of<br>Experience</span>
+        </div>
+      </div>
+
+      <!-- RIGHT: Text -->
+      <div class="about-text-col">
+        <div class="about-eyebrow">About Us</div>
+        <h2 class="about-heading">We Provide Quality <span>Repair</span> Services</h2>
+        <p class="about-desc">
+          There are many variations of passages of Lorem Ipsum available but
+          the majority have suffered alteration in some form by injected humour
+          or randomised words which the majority have suffered alteration in
+          some form, by injected humour, or randomised words.
+        </p>
+
+        <div class="about-feat-list">
+          <div class="about-feat-item">
+            <div class="about-feat-icon"><i class="fas fa-dollar-sign"></i></div>
+            <div class="about-feat-text">
+              <h5>Our Affordable Price</h5>
+              <p>There are many variations of passage majority have suffered some form injected humour.</p>
+            </div>
+          </div>
+          <div class="about-feat-item">
+            <div class="about-feat-icon"><i class="fas fa-tools"></i></div>
+            <div class="about-feat-text">
+              <h5>Trusted Repair Service</h5>
+              <p>There are many variations of passage majority have suffered some form injected humour.</p>
+            </div>
+          </div>
+        </div>
+
+        <a href="#" class="btn-discover">Discover More &nbsp;<i class="fas fa-arrow-right"></i></a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     SERVICES
+     ==================================================== -->
+<section class="services-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Services</div>
+      <h2 class="section-heading">What We <span>Offer</span> For Our Customers</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc-card">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Computer Repair" class="svc-card-img">
+        <div class="svc-card-body">
+          <div class="svc-icon-wrap"><div class="svc-icon"><i class="fas fa-desktop"></i></div></div>
+          <h3>Computer Repair</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some.</p>
+          <div class="svc-read-wrap"><a href="#" class="svc-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=600&q=80" alt="Data Recovery" class="svc-card-img">
+        <div class="svc-card-body">
+          <div class="svc-icon-wrap"><div class="svc-icon"><i class="fas fa-database"></i></div></div>
+          <h3>Data Recovery</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some.</p>
+          <div class="svc-read-wrap"><a href="#" class="svc-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+
+      <div class="svc-card">
+        <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80" alt="Hardware Update" class="svc-card-img">
+        <div class="svc-card-body">
+          <div class="svc-icon-wrap"><div class="svc-icon"><i class="fas fa-microchip"></i></div></div>
+          <h3>Hardware Update</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some.</p>
+          <div class="svc-read-wrap"><a href="#" class="svc-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     GALLERY
+     ==================================================== -->
+<section class="gallery-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Gallery</div>
+      <h2 class="section-heading">Explore Photo <span>Gallery</span></h2>
+    </div>
+    <div class="gallery-tabs">
+      <button class="gtab active">All</button>
+      <button class="gtab">Computer</button>
+      <button class="gtab">Mobile</button>
+      <button class="gtab">Hardware</button>
+      <button class="gtab">Network</button>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=400&q=80" alt="g1"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1588702547923-7093a6c3ba33?w=400&q=80" alt="g2"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=400&q=80" alt="g3"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <!-- TALL: col 4, span 2 rows -->
+      <div class="g-item tall"><img src="https://images.unsplash.com/photo-1581092580497-e0d23cbdf1dc?w=500&q=80" alt="g-tall"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?w=400&q=80" alt="g5"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1536148935331-408321065b18?w=400&q=80" alt="g6"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+      <div class="g-item"><img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?w=400&q=80" alt="g7"><div class="g-overlay"><i class="fas fa-search-plus"></i></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     TEAM
+     ==================================================== -->
+<section class="team-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Our Experts</div>
+      <h2 class="section-heading">Meet Our <span>Experts</span> Team</h2>
+    </div>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80" alt="Chad">
+        <div class="team-card-body">
+          <h4>Chad Strife</h4><span class="team-role">Senior Technician</span>
+          <div class="team-socials">
+            <a href="#" class="ts-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="ts-tw"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="ts-li"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="ts-yt"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80" alt="Anna">
+        <div class="team-card-body">
+          <h4>Anna Reed</h4><span class="team-role">Data Specialist</span>
+          <div class="team-socials">
+            <a href="#" class="ts-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="ts-tw"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="ts-li"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="ts-yt"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80" alt="Mathew">
+        <div class="team-card-body">
+          <h4>Mathew Fix</h4><span class="team-role">Hardware Engineer</span>
+          <div class="team-socials">
+            <a href="#" class="ts-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="ts-tw"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="ts-li"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="ts-yt"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="https://images.unsplash.com/photo-1438761681033-6461ffad8d80?w=400&q=80" alt="Tony">
+        <div class="team-card-body">
+          <h4>Tony Phils</h4><span class="team-role">Mobile Technician</span>
+          <div class="team-socials">
+            <a href="#" class="ts-fb"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="ts-tw"><i class="fab fa-twitter"></i></a>
+            <a href="#" class="ts-li"><i class="fab fa-linkedin-in"></i></a>
+            <a href="#" class="ts-yt"><i class="fab fa-youtube"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FAQ
+     ==================================================== -->
+<section class="faq-section">
+  <div class="container">
+    <div class="faq-grid">
+      <div>
+        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=700&q=80" alt="FAQ" class="faq-img">
+      </div>
+      <div>
+        <div class="about-eyebrow">FAQ</div>
+        <h2 class="about-heading">General <span>Frequently</span> Asked Questions</h2>
+        <div class="faq-list">
+          <div class="faq-item">
+            <div class="faq-q open" onclick="toggleFaq(this)">How Do I Book A Repair? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a show">There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some form injected humour.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">What Does Repair Cost? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a">There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some form injected humour.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">How Long Does Repair Take? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a">There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some form injected humour.</div>
+          </div>
+          <div class="faq-item">
+            <div class="faq-q" onclick="toggleFaq(this)">Can I Contact Support Anytime? <i class="fas fa-chevron-down"></i></div>
+            <div class="faq-a">There are many variations of the passages from Lorem Ipsum available but the majority have suffered alteration in some form injected humour.</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     TESTIMONIALS
+     ==================================================== -->
+<section class="testi-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Testimonials</div>
+      <h2 class="section-heading">What Client <span>Say's</span> About Us</h2>
+    </div>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-top">
+          <img src="https://images.unsplash.com/photo-1535713875002-d1d0cf377fde?w=100&q=80" alt="James" class="testi-avatar">
+          <div><div class="testi-name">James Wilson</div><div class="testi-role">Software Engineer</div></div>
+        </div>
+        <p class="testi-text">There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form by injected humour or randomised words.</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-top">
+          <img src="https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=100&q=80" alt="Sarah" class="testi-avatar">
+          <div><div class="testi-name">Sarah Johnson</div><div class="testi-role">Business Owner</div></div>
+        </div>
+        <p class="testi-text">There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form by injected humour or randomised words.</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star-half-alt"></i></div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-top">
+          <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=100&q=80" alt="Robert" class="testi-avatar">
+          <div><div class="testi-name">Robert Chen</div><div class="testi-role">IT Manager</div></div>
+        </div>
+        <p class="testi-text">There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form by injected humour or randomised words.</p>
+        <div class="testi-stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     BLOG
+     ==================================================== -->
+<section class="blog-section">
+  <div class="container">
+    <div class="section-head">
+      <div class="section-eyebrow">Latest News</div>
+      <h2 class="section-heading">Latest News & <span>Blog</span></h2>
+    </div>
+    <div class="blog-grid">
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Blog 1">
+        <div class="blog-body">
+          <span class="blog-tag">Tech</span>
+          <div class="blog-meta">
+            <span><i class="fas fa-user"></i> Admin</span>
+            <span><i class="fas fa-calendar"></i> Jan 15, 2024</span>
+            <span><i class="fas fa-comments"></i> 12</span>
+          </div>
+          <h3>The AI Customers Go On This Subject In Repair?</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered to the alteration in some.</p>
+          <div class="blog-read-wrap"><a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1563770660941-20978e870e26?w=600&q=80" alt="Blog 2">
+        <div class="blog-body">
+          <span class="blog-tag">Hardware</span>
+          <div class="blog-meta">
+            <span><i class="fas fa-user"></i> Admin</span>
+            <span><i class="fas fa-calendar"></i> Feb 2, 2024</span>
+            <span><i class="fas fa-comments"></i> 8</span>
+          </div>
+          <h3>It Is Long Established Is A Fact That A Reader</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered to the alteration in some.</p>
+          <div class="blog-read-wrap"><a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+      <div class="blog-card">
+        <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600&q=80" alt="Blog 3">
+        <div class="blog-body">
+          <span class="blog-tag">Mobile</span>
+          <div class="blog-meta">
+            <span><i class="fas fa-user"></i> Admin</span>
+            <span><i class="fas fa-calendar"></i> Mar 10, 2024</span>
+            <span><i class="fas fa-comments"></i> 5</span>
+          </div>
+          <h3>Why All Customers On This Subject Of Repair?</h3>
+          <p>There are many variations of the passages from Lorem Ipsum available but the majority have suffered to the alteration in some.</p>
+          <div class="blog-read-wrap"><a href="#" class="blog-read">Read More <i class="fas fa-arrow-right"></i></a></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====================================================
+     FOOTER
+     ==================================================== -->
+<footer>
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Brand + vertical socials -->
+      <div class="ftr-col">
+        <div class="ftr-brand-logo">
+          <div class="ftr-logo-mark"><i class="fas fa-tools"></i></div>
+          <span class="ftr-logo-name">REP<em>A</em>RO</span>
+        </div>
+        <p class="ftr-brand-desc">There are many variations of passages of Lorem Ipsum available but the majority have suffered alteration in some form.</p>
+        <div class="ftr-socials">
+          <a href="#" class="ftr-soc-item">
+            <div class="ftr-soc-icon fi-fb"><i class="fab fa-facebook-f"></i></div>
+            <div class="ftr-soc-text"><strong>Facebook</strong>Follow us on Facebook</div>
+          </a>
+          <a href="#" class="ftr-soc-item">
+            <div class="ftr-soc-icon fi-tw"><i class="fab fa-twitter"></i></div>
+            <div class="ftr-soc-text"><strong>Twitter</strong>Follow us on Twitter</div>
+          </a>
+          <a href="#" class="ftr-soc-item">
+            <div class="ftr-soc-icon fi-ig"><i class="fab fa-instagram"></i></div>
+            <div class="ftr-soc-text"><strong>Instagram</strong>Follow us on Instagram</div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Quick Links -->
+      <div class="ftr-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">Home</a></li>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Services</a></li>
+          <li><a href="#">Gallery</a></li>
+          <li><a href="#">Blog</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+
+      <!-- Our Services -->
+      <div class="ftr-col">
+        <h4>Our Services</h4>
+        <ul>
+          <li><a href="#">Computer Repair</a></li>
+          <li><a href="#">Data Recovery</a></li>
+          <li><a href="#">Hardware Update</a></li>
+          <li><a href="#">Mobile Repair</a></li>
+          <li><a href="#">Network Setup</a></li>
+          <li><a href="#">Software Install</a></li>
+        </ul>
+      </div>
+
+      <!-- Newsletter -->
+      <div class="ftr-col">
+        <h4>Newsletter</h4>
+        <p class="ftr-nl-desc">Subscribe to our newsletter for the latest updates, news and special offers directly to your inbox.</p>
+        <div class="nl-form">
+          <input type="text"  placeholder="Your Name...">
+          <input type="email" placeholder="Your Email...">
+          <input type="tel"   placeholder="Your Phone...">
+          <button type="button"><i class="fas fa-paper-plane"></i> Subscribe Now</button>
+        </div>
+        <div class="ftr-contacts">
+          <div class="ftr-contact-item"><i class="fas fa-map-marker-alt"></i><span>123 Main Street, New York, USA</span></div>
+          <div class="ftr-contact-item"><i class="fas fa-phone-alt"></i><span>+2 123 654 7898</span></div>
+          <div class="ftr-contact-item"><i class="fas fa-envelope"></i><span>info@example.com</span></div>
+          <div class="ftr-contact-item"><i class="fas fa-clock"></i><span>Sun - Fri (08AM - 10PM)</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <div class="container footer-bottom-inner">
+      <span>&copy; 2024 <a href="#">Reparo</a>. All Rights Reserved.</span>
+      <div class="ftr-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Support</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* FAQ accordion */
+function toggleFaq(el) {
+  const allQ = document.querySelectorAll('.faq-q');
+  const allA = document.querySelectorAll('.faq-a');
+  allQ.forEach(q => q.classList.remove('open'));
+  allA.forEach(a => a.classList.remove('show'));
+  el.classList.add('open');
+  el.nextElementSibling.classList.add('show');
+}
+
+/* Gallery tabs */
+document.querySelectorAll('.gtab').forEach(tab => {
+  tab.addEventListener('click', function () {
+    document.querySelectorAll('.gtab').forEach(t => t.classList.remove('active'));
+    this.classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

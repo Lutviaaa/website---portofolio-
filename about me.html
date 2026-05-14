@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lutviaa_ | Portfolio</title>
+  <link rel="stylesheet" href="about me.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+</head>
+<body>
+  
+  <section id="about" class="about-section">
+  <div class="about-container">
+    
+    <!-- Judul Section -->
+    <h2 class="section-title">
+      About <span>Me</span>
+    </h2>
+    <!-- Paragraf About Me -->
+    <p class="about-text">
+      Hello, my name is Thoifatul Luthfiyah Nifwan, and I am a student majoring in Software and Game Development (PPLG). 
+      I have a strong passion for technology, especially in the fields of web development, UI/UX design, and programming. 
+      I enjoy the process of creating websites and applications, starting from designing attractive and user-friendly interfaces 
+      to developing functional and interactive features. I have experience using technologies and tools such as HTML, CSS, 
+      JavaScript, Figma, and Visual Studio Code to build responsive and modern digital projects. Through various individual 
+      and collaborative assignments, I have improved my technical skills, creativity, attention to detail, and problem-solving 
+      abilities. I am a motivated and enthusiastic learner who always seeks opportunities to explore new technologies and 
+      expand my knowledge. I believe that continuous learning and practice are essential for personal and professional growth. 
+      My goal is to become a skilled Web Developer and UI/UX Designer who can create innovative, functional, and visually 
+      appealing digital solutions that provide meaningful experiences for users.
+    </p>
+    <!-- Kotak Kembali -->
+<div class="back-box">
+  <a href="index.html" class="back-link">
+    <i class="fa-solid fa-arrow-left"></i> Kembali
+  </a>
+</div>
+
+  </div>
+</section>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+  
+    // Ambil elemen about text
+    const aboutText = document.querySelector('.about-text');
+  
+    if (aboutText) {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            aboutText.classList.add('show');
+          }
+        });
+      }, {
+        threshold: 0.2
+      });
+  
+      observer.observe(aboutText);
+    }
+  
+  });
+</script>
+
+</body>
+</html>
